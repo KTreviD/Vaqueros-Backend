@@ -251,7 +251,7 @@ export class TeamService {
   public async findAll() {
     try {
       const matches = await getVaquerosMatches();
-      console.log("Partidos de Vaqueros obtenidos:", matches);
+
       return matches;
     } catch (error) {
       console.error("Error al obtener los partidos de Vaqueros:", error);

@@ -28,7 +28,6 @@ export class TeamController {
 
   public getMatchData = asyncHandler(
     async (req: Request, res: Response): Promise<any> => {
-      console.log("Entre");
       const matchId = Number(req.params.id);
       const localTeamId = Number(req.query.localTeamId);
       const awayTeamId = Number(req.query.awayTeamId);

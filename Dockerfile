@@ -19,7 +19,6 @@ RUN mkdir -p public
 # Compilar TypeScript -> dist/
 RUN npm run build
 
-
 # ==============================
 # ETAPA 2: PRODUCCIÓN
 # ==============================

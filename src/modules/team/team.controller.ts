@@ -41,4 +41,12 @@ export class TeamController {
       return res.status(HTTPSTATUS.OK).send(data);
     }
   );
+
+  public getSquad = asyncHandler(
+    async (req: Request, res: Response): Promise<any> => {
+      const squad = await this.teamService.getSquad();
+
+      return res.status(HTTPSTATUS.OK).send(squad);
+    }
+  );
 }

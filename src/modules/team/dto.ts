@@ -127,3 +127,23 @@ interface MatchInfo {
   stadium_id: number;
   stadium_name: string;
 }
+
+interface SquadPlayer {
+  id: number;
+  name: string;
+  position: string;
+  number: number;
+  age: number;
+  birthdate: string;
+  photo: string;
+}
+
+interface ClubTechnicalStaff {
+  id: number;
+  name: string;
+  position: string;
+  abbr: string;
+  age: number;
+  birthdate: string;
+  photo: string;
+}

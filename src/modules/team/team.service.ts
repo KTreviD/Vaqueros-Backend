@@ -247,6 +247,70 @@ async function getMatchInfo(matchId: number): Promise<MatchInfo> {
   return response.json();
 }
 
+async function getSquad(): Promise<SquadPlayer[]> {
+  const apiKey = process.env.LIGA_PREMIER_API_KEY;
+  const LA_LIGA_URL = process.env.LA_LIGA_URL;
+
+  if (!apiKey) {
+    throw new Error("Falta LIGA_PREMIER_API_KEY");
+  }
+
+  const params = new URLSearchParams({
+    tournament: "1",
+    division: "15",
+    season: "77",
+    club_id: String(VAQUEROS_TEAM_ID),
+  });
+
+  const response = await fetch(
+    `${LA_LIGA_URL}/clubs/${VAQUEROS_TEAM_ID}/squad?${params}`,
+    {
+      headers: {
+        "X-API-Key": apiKey,
+        Accept: "application/json",
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Error obteniendo plantilla: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+async function getClubTechnicalStaff(): Promise<ClubTechnicalStaff[]> {
+  const apiKey = process.env.LIGA_PREMIER_API_KEY;
+  const LA_LIGA_URL = process.env.LA_LIGA_URL;
+
+  if (!apiKey) {
+    throw new Error("Falta LIGA_PREMIER_API_KEY");
+  }
+
+  const params = new URLSearchParams({
+    tournament: "1",
+    division: "15",
+    season: "77",
+    club_id: String(VAQUEROS_TEAM_ID),
+  });
+
+  const response = await fetch(
+    `${LA_LIGA_URL}/clubs/${VAQUEROS_TEAM_ID}/technical-staff?${params}`,
+    {
+      headers: {
+        "X-API-Key": apiKey,
+        Accept: "application/json",
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Error obteniendo cuerpo técnico: ${response.status}`);
+  }
+
+  return response.json();
+}
+
 export class TeamService {
   public async findAll() {
     try {
@@ -332,6 +396,23 @@ export class TeamService {
       return data;
     } catch (error) {
       console.error("Error al obtener los partidos de Vaqueros:", error);
+      throw error;
+    }
+  }
+
+  public async getSquad() {
+    try {
+      const [players, technicalStaff] = await Promise.all([
+        getSquad(),
+        getClubTechnicalStaff(),
+      ]);
+
+      return {
+        players,
+        technicalStaff,
+      };
+    } catch (error) {
+      console.error("Error al obtener plantilla de Vaqueros:", error);
       throw error;
     }
   }

@@ -151,7 +151,6 @@ export class S3FilesController {
   });
 
   public downloadFolder = asyncHandler(async (req: Request, res: Response) => {
-    console.log("ENTRE");
     const { folderId } = req.body;
     if (!folderId) {
       return res.status(400).json({ message: "folderId is required" });

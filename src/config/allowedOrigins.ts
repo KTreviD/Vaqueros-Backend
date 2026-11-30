@@ -1,5 +1,5 @@
 export const allowedOrigins = [
-  "https://alpha-so.com",
   "http://localhost:3000",
-  "https://www.alpha-so.com",
+  "https://vaqueros-frontend.vercel.app",
+  "https://www.vaqueros-frontend.vercel.app",
 ];

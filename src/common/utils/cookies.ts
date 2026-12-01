@@ -14,7 +14,7 @@ const defaults: CookieOptions = {
   httpOnly: true,
   secure: true,
   sameSite: isProd ? "none" : "lax", // localhost puede usar lax
-  domain: isProd ? ".alpha-so.com" : undefined,
+  // domain: isProd ? ".alpha-so.com" : undefined,
 };
 
 export const getAccessTokenCookieOptions = (): CookieOptions => ({

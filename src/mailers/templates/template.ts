@@ -2,7 +2,7 @@ export const verifyEmailTemplate = (
   url: string,
   brandColor: string = "#2563EB"
 ) => ({
-  subject: "Confirm your Alpha Software account",
+  subject: "Confirm your Vaqueros Software account",
   text: `Please verify your email address by clicking the following link: ${url}`,
   html: `
     <html><head><style>
@@ -17,7 +17,7 @@ export const verifyEmailTemplate = (
       .footer { font-size: 14px; color: #999999; text-align: center; padding: 20px; }
     </style></head><body>
       <div class="container">
-        <div class="header">Verify your Alpha Software account</div>
+        <div class="header">Verify your Vaqueros Software account</div>
         <div class="content">
           <h1>Confirm Your Email Address</h1>
           <p>Thank you for signing up! Please confirm your account by clicking the button below.</p>
@@ -37,7 +37,7 @@ export const sendMFATwoFactorCodeTemplate = (
   code: string,
   brandColor: string = "#2563EB"
 ) => ({
-  subject: "Confirm your Alpha Software account",
+  subject: "Confirm your Vaqueros Software account",
   text: `Your code is ${code}`,
   html: `
     <html><head><style>
@@ -52,7 +52,7 @@ export const sendMFATwoFactorCodeTemplate = (
       .footer { font-size: 14px; color: #999999; text-align: center; padding: 20px; }
     </style></head><body>
       <div class="container">
-        <div class="header">Verify your Alpha Software account</div>
+        <div class="header">Verify your Vaqueros Software account</div>
         <div class="content">
           <h1>Confirm Your Email Address</h1>
           <p>Thank you for signing up! Please confirm your account by clicking the button below.</p>
@@ -87,7 +87,7 @@ export const passwordResetTemplate = (
       .footer { font-size: 14px; color: #999999; text-align: center; padding: 20px; }
     </style></head><body>
       <div class="container">
-        <div class="header">Alpha software</div>
+        <div class="header">Vaqueros software</div>
         <div class="content">
           <h1>Reset Your Password</h1>
           <p>We received a request to reset your password. Click the button below to proceed with resetting your password.</p>

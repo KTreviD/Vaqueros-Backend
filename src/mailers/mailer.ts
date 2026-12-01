@@ -9,10 +9,11 @@ type Params = {
   from?: string;
 };
 
-const mailer_sender =
-  config.RAILWAY_ENVIRONMENT_NAME === "development"
-    ? `no-reply <onboarding@resend.dev>`
-    : `no-reply <${config.MAILER_SENDER}>`;
+// const mailer_sender =
+//   config.RAILWAY_ENVIRONMENT_NAME === "development"
+//     ? `no-reply <onboarding@resend.dev>`
+//     : `no-reply <${config.MAILER_SENDER}>`;
+const mailer_sender = `no-reply <onboarding@resend.dev>`;
 
 export const sendEmail = async ({
   to,

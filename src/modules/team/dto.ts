@@ -64,6 +64,7 @@ interface Player {
   minutes_played: number;
   minute_enters: number;
   minute_leaves: number;
+  photo?: string | null;
 }
 
 interface MatchEvent {
@@ -146,4 +147,55 @@ interface ClubTechnicalStaff {
   age: number;
   birthdate: string;
   photo: string;
+}
+
+type GroupCategory = 64 | 65;
+type MatchResult = "W" | "D" | "L";
+
+interface HistoricalMatch extends Match {
+  matchday: number;
+}
+
+interface TeamStanding {
+  id: number;
+  name: string;
+  logo: string | null;
+
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+
+  puntos: number;
+  puntosExtra: number;
+  puntosTotales: number;
+
+  lastFive: MatchResult[];
+}
+
+interface TeamStats extends TeamStanding {
+  results: MatchResult[];
+}
+
+interface MatchdayStanding {
+  matchday: number;
+  standings: TeamStanding[];
+}
+
+interface GroupStandingsHistory {
+  group: "G1" | "G2";
+  category: GroupCategory;
+  matchdays: MatchdayStanding[];
+}
+
+interface StandingsHistoryResponse {
+  season: number;
+  division: number;
+  tournament: number;
+  totalMatchdays: number;
+  groups: GroupStandingsHistory[];
 }
